@@ -1,0 +1,36 @@
+@import '@fontsource/tajawal/arabic-400.css';
+@import '@fontsource/tajawal/arabic-500.css';
+@import '@fontsource/tajawal/arabic-700.css';
+
+:root {
+  --ifm-font-family-base: 'Tajawal', system-ui, sans-serif;
+  --ifm-heading-font-family: 'Tajawal', system-ui, sans-serif;
+  --ifm-font-size-base: 106%;
+  --ifm-color-primary: #4f46e5;
+  --ifm-color-primary-dark: #4338ca;
+  --ifm-color-primary-darker: #3f36c0;
+  --ifm-color-primary-darkest: #342da0;
+  --ifm-color-primary-light: #6860ea;
+  --ifm-color-primary-lighter: #746df0;
+  --ifm-color-primary-lightest: #9a95f4;
+  --ifm-code-font-size: 95%;
+}
+[data-theme='dark'] {
+  --ifm-color-primary: #a5a0ff;
+  --ifm-color-primary-dark: #8c86ff;
+  --ifm-color-primary-darker: #7f78ff;
+  --ifm-color-primary-darkest: #5a52ff;
+  --ifm-color-primary-light: #bdb9ff;
+  --ifm-color-primary-lighter: #c9c6ff;
+  --ifm-color-primary-lightest: #e6e5ff;
+}
+.hero-lak { background: linear-gradient(135deg, #3730a3, #6d28d9); color: #fff; padding: 3rem 1rem; text-align: center; }
+.hero-lak h1 { color: #fff; font-size: 2.4rem; }
+.search-big { display: flex; max-width: 640px; margin: 1.5rem auto 0; gap: 0.5rem; }
+.search-big input { flex: 1; font: inherit; font-size: 1.15rem; padding: 0.9rem 1.1rem; border-radius: 12px; border: 0; }
+.search-big button { font: inherit; border: 0; border-radius: 12px; padding: 0 1.4rem; background: #fff; color: #3730a3; font-weight: 700; cursor: pointer; }
+.cards-lak { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin: 2rem 0; }
+.card-lak { border: 1px solid var(--ifm-color-emphasis-300); border-radius: 14px; padding: 1.1rem; text-decoration: none !important; color: inherit; background: var(--ifm-background-surface-color); transition: transform .15s, box-shadow .15s; }
+.card-lak:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18); }
+.card-lak h3 { margin: 0 0 0.3rem; color: var(--ifm-color-primary); }
+.card-lak p { margin: 0; font-size: 0.92rem; color: var(--ifm-color-emphasis-700); }

@@ -1,0 +1,8 @@
+.box { border: 1px solid var(--ifm-color-emphasis-300); border-radius: 12px; padding: 1rem 1.25rem; margin-top: 2rem; background: var(--ifm-background-surface-color); }
+.note { font-size: 0.9rem; color: var(--ifm-color-emphasis-700); }
+.q { border: 0; padding: 0; margin: 1rem 0; }
+.q legend { font-weight: 700; margin-bottom: 0.4rem; }
+.opt { display: block; padding: 0.4rem 0.6rem; border-radius: 8px; cursor: pointer; }
+.opt:hover { background: var(--ifm-color-emphasis-100); }
+.correct { background: rgba(34, 160, 90, 0.18); }
+.wrong { background: rgba(220, 60, 60, 0.18); }

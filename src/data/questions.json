@@ -1,0 +1,101 @@
+[
+  {
+    "id": "101",
+    "sectionKey": "home",
+    "section": "الرئيسية",
+    "level": "مبتدئ",
+    "question": "إيه معنى «عدد الزيارات»؟",
+    "path": "/docs/home/101",
+    "review": true
+  },
+  {
+    "id": "102",
+    "sectionKey": "home",
+    "section": "الرئيسية",
+    "level": "مبتدئ",
+    "question": "ليه «أرباح المبيعات» و«إجمالي العائدات» مختلفين؟",
+    "path": "/docs/home/102",
+    "review": true
+  },
+  {
+    "id": "103",
+    "sectionKey": "home",
+    "section": "الرئيسية",
+    "level": "متقدم",
+    "question": "إيه هي «قاعدة المبيعات» وإزاي أقرأها؟",
+    "path": "/docs/home/103",
+    "review": true
+  },
+  {
+    "id": "104",
+    "sectionKey": "home",
+    "section": "الرئيسية",
+    "level": "مبتدئ",
+    "question": "ليه «أحدث الطلبات» فاضية؟",
+    "path": "/docs/home/104",
+    "review": true
+  },
+  {
+    "id": "201",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "مبتدئ",
+    "question": "سؤال تجريبي: ما الذي سيغطيه قسم «إدارة المتجر»؟",
+    "path": "/docs/store-management/201",
+    "review": true
+  },
+  {
+    "id": "301",
+    "sectionKey": "growth",
+    "section": "النمو والتسويق",
+    "level": "مبتدئ",
+    "question": "سؤال تجريبي: ما الذي سيغطيه قسم «النمو والتسويق»؟",
+    "path": "/docs/growth/301",
+    "review": true
+  },
+  {
+    "id": "401",
+    "sectionKey": "finance",
+    "section": "المالية",
+    "level": "مبتدئ",
+    "question": "سؤال تجريبي: ما الذي سيغطيه قسم «المالية»؟",
+    "path": "/docs/finance/401",
+    "review": true
+  },
+  {
+    "id": "501",
+    "sectionKey": "services",
+    "section": "الخدمات",
+    "level": "مبتدئ",
+    "question": "سؤال تجريبي: ما الذي سيغطيه قسم «الخدمات»؟",
+    "path": "/docs/services/501",
+    "review": true
+  },
+  {
+    "id": "601",
+    "sectionKey": "reports",
+    "section": "التقارير",
+    "level": "مبتدئ",
+    "question": "سؤال تجريبي: ما الذي سيغطيه قسم «التقارير»؟",
+    "path": "/docs/reports/601",
+    "review": true
+  },
+  {
+    "id": "701",
+    "sectionKey": "system",
+    "section": "النظام",
+    "level": "مبتدئ",
+    "question": "سؤال تجريبي: ما الذي سيغطيه قسم «النظام»؟",
+    "path": "/docs/system/701",
+    "review": true
+  },
+  {
+    "id": "801",
+    "sectionKey": "admin",
+    "section": "الإدارة",
+    "level": "مبتدئ",
+    "question": "سؤال تجريبي: ما الذي سيغطيه قسم «الإدارة»؟",
+    "path": "/docs/admin/801",
+    "review": true
+  }
+]

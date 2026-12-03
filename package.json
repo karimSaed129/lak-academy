@@ -1,0 +1,22 @@
+{
+  "name": "lak-academy",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "questions": "node scripts/build-questions.js",
+    "start": "npm run questions && docusaurus start",
+    "build": "npm run questions && docusaurus build",
+    "serve": "docusaurus serve"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@fontsource/tajawal": "^5.0.0",
+    "@mdx-js/react": "^3.0.0",
+    "gray-matter": "^4.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

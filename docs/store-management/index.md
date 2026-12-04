@@ -7,8 +7,8 @@ sidebar_position: 0
 
 المنتجات، الطلبات، التصميم.
 
-كل سؤال في هذا القسم عليه علامة المستوى: مبتدئ أو متقدم. استخدمي الأزرار لتصفية الأسئلة.
+اختار صندوق من التلاتة اللي تحت، وهتفتحلك أسئلته.
 
-<QuestionList section="store-management" />
+<SectionBoxes section="store-management" />
 
 <Quiz section="store-management" />

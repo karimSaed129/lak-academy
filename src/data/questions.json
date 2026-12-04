@@ -36,12 +36,102 @@
     "review": true
   },
   {
+    "id": "105",
+    "sectionKey": "home",
+    "section": "الرئيسية",
+    "level": "مبتدئ",
+    "question": "إزاي أنشئ متجر جديد على لك؟",
+    "path": "/docs/home/105",
+    "review": true
+  },
+  {
+    "id": "106",
+    "sectionKey": "home",
+    "section": "الرئيسية",
+    "level": "مبتدئ",
+    "question": "إزاي أسجل دخولي في لك؟",
+    "path": "/docs/home/106",
+    "review": true
+  },
+  {
+    "id": "107",
+    "sectionKey": "home",
+    "section": "الرئيسية",
+    "level": "مبتدئ",
+    "question": "إيه أقسام لوحة التحكم في لك؟",
+    "path": "/docs/home/107",
+    "review": true
+  },
+  {
     "id": "201",
     "sectionKey": "store-management",
     "section": "إدارة المتجر",
     "level": "مبتدئ",
     "question": "سؤال تجريبي: ما الذي سيغطيه قسم «إدارة المتجر»؟",
     "path": "/docs/store-management/201",
+    "review": true
+  },
+  {
+    "id": "202",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "مبتدئ",
+    "question": "إزاي أضيف أول منتج في متجري؟",
+    "path": "/docs/store-management/202",
+    "review": true
+  },
+  {
+    "id": "203",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "مبتدئ",
+    "question": "إزاي أشوف قايمة منتجاتي وأدور على منتج؟",
+    "path": "/docs/store-management/203",
+    "review": true
+  },
+  {
+    "id": "204",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "متقدم",
+    "question": "إيه معنى حقول «بيانات المنتج» زي SKU وGTIN وMPN؟",
+    "path": "/docs/store-management/204",
+    "review": true
+  },
+  {
+    "id": "205",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "متقدم",
+    "question": "إزاي أظهر منتجي في نتايج جوجل (السيو)؟",
+    "path": "/docs/store-management/205",
+    "review": true
+  },
+  {
+    "id": "206",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "مبتدئ",
+    "question": "فين ألاقي الطلبات وإزاي أتابعها؟",
+    "path": "/docs/store-management/206",
+    "review": true
+  },
+  {
+    "id": "207",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "مبتدئ",
+    "question": "فين ألاقي عملائي؟",
+    "path": "/docs/store-management/207",
+    "review": true
+  },
+  {
+    "id": "208",
+    "sectionKey": "store-management",
+    "section": "إدارة المتجر",
+    "level": "مبتدئ",
+    "question": "إزاي أغيّر شكل متجري وأختار ثيم؟",
+    "path": "/docs/store-management/208",
     "review": true
   },
   {
@@ -54,12 +144,57 @@
     "review": true
   },
   {
+    "id": "302",
+    "sectionKey": "growth",
+    "section": "النمو والتسويق",
+    "level": "مبتدئ",
+    "question": "إزاي أعمل كوبون خصم؟",
+    "path": "/docs/growth/302",
+    "review": true
+  },
+  {
+    "id": "303",
+    "sectionKey": "growth",
+    "section": "النمو والتسويق",
+    "level": "مبتدئ",
+    "question": "إيه الفرق بين الكوبونات والعروض؟",
+    "path": "/docs/growth/303",
+    "review": true
+  },
+  {
+    "id": "304",
+    "sectionKey": "growth",
+    "section": "النمو والتسويق",
+    "level": "متقدم",
+    "question": "إيه هي «السلات المتروكة»؟",
+    "path": "/docs/growth/304",
+    "review": true
+  },
+  {
     "id": "401",
     "sectionKey": "finance",
     "section": "المالية",
     "level": "مبتدئ",
     "question": "سؤال تجريبي: ما الذي سيغطيه قسم «المالية»؟",
     "path": "/docs/finance/401",
+    "review": true
+  },
+  {
+    "id": "402",
+    "sectionKey": "finance",
+    "section": "المالية",
+    "level": "مبتدئ",
+    "question": "إزاي أشوف باقتي وأرقّيها؟",
+    "path": "/docs/finance/402",
+    "review": true
+  },
+  {
+    "id": "403",
+    "sectionKey": "finance",
+    "section": "المالية",
+    "level": "مبتدئ",
+    "question": "إيه هي «المحفظة» في لك؟",
+    "path": "/docs/finance/403",
     "review": true
   },
   {
@@ -72,6 +207,15 @@
     "review": true
   },
   {
+    "id": "502",
+    "sectionKey": "services",
+    "section": "الخدمات",
+    "level": "مبتدئ",
+    "question": "إيه هي «خدمات التاجر»؟",
+    "path": "/docs/services/502",
+    "review": true
+  },
+  {
     "id": "601",
     "sectionKey": "reports",
     "section": "التقارير",
@@ -81,12 +225,48 @@
     "review": true
   },
   {
+    "id": "602",
+    "sectionKey": "reports",
+    "section": "التقارير",
+    "level": "مبتدئ",
+    "question": "إيه التقارير اللي بتوفرها لك؟",
+    "path": "/docs/reports/602",
+    "review": true
+  },
+  {
     "id": "701",
     "sectionKey": "system",
     "section": "النظام",
     "level": "مبتدئ",
     "question": "سؤال تجريبي: ما الذي سيغطيه قسم «النظام»؟",
     "path": "/docs/system/701",
+    "review": true
+  },
+  {
+    "id": "702",
+    "sectionKey": "system",
+    "section": "النظام",
+    "level": "متقدم",
+    "question": "إزاي أربط دومين خاص بمتجري؟",
+    "path": "/docs/system/702",
+    "review": true
+  },
+  {
+    "id": "703",
+    "sectionKey": "system",
+    "section": "النظام",
+    "level": "مبتدئ",
+    "question": "إزاي أفعّل بوابات الدفع في متجري؟",
+    "path": "/docs/system/703",
+    "review": true
+  },
+  {
+    "id": "704",
+    "sectionKey": "system",
+    "section": "النظام",
+    "level": "مبتدئ",
+    "question": "إزاي أظبط الشحن في متجري؟",
+    "path": "/docs/system/704",
     "review": true
   },
   {

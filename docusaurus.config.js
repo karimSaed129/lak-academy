@@ -19,6 +19,9 @@ const config = {
   title: 'أكاديمية لك',
   tagline: 'سؤال وجواب لكل تفصيلة في منصة لك',
   favicon: 'img/favicon.svg',
+  headTags: [
+    {tagName: 'meta', attributes: {name: 'theme-color', content: '#7162f8'}},
+  ],
   url: URL_,
   baseUrl: BASE_URL,
   trailingSlash: false,
@@ -64,7 +67,7 @@ const config = {
       ],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       copyright: 'أكاديمية لك. موقع ثابت بلا تتبع ولا جمع بيانات.',
     },
     docs: { sidebar: { hideable: true } },

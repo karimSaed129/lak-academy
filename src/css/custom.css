@@ -1,36 +1,1087 @@
-@import '@fontsource/tajawal/arabic-400.css';
-@import '@fontsource/tajawal/arabic-500.css';
-@import '@fontsource/tajawal/arabic-700.css';
+/**
+ * أكاديمية لك — الهوية البصرية لمنصة «لك»
+ * ---------------------------------------------------------------
+ * كل الألوان والزوايا والظلال معرّفة كرموز (tokens) في مكان واحد،
+ * ثم تُترجم إلى متغيّرات Docusaurus. الوضع الليلي يغيّر الرموز فقط.
+ *
+ * الألوان مأخوذة من لوحة تحكم التجار (store.lak.sa):
+ * بنفسجي #7162f8، خلفية #f7f9ff، بطاقات بيضاء، زوايا كبيرة، أزرار كبسولية.
+ */
 
+/* الخط: Alexandria — خط عربي هندسي مستدير قريب من خط لوحة لك */
+@import '@fontsource/alexandria/arabic-400.css';
+@import '@fontsource/alexandria/arabic-500.css';
+@import '@fontsource/alexandria/arabic-600.css';
+@import '@fontsource/alexandria/arabic-700.css';
+@import '@fontsource/alexandria/latin-400.css';
+@import '@fontsource/alexandria/latin-500.css';
+@import '@fontsource/alexandria/latin-600.css';
+@import '@fontsource/alexandria/latin-700.css';
+
+/* ============================================================
+   1) رموز الهوية — الوضع الفاتح
+   ============================================================ */
 :root {
-  --ifm-font-family-base: 'Tajawal', system-ui, sans-serif;
-  --ifm-heading-font-family: 'Tajawal', system-ui, sans-serif;
-  --ifm-font-size-base: 106%;
-  --ifm-color-primary: #4f46e5;
-  --ifm-color-primary-dark: #4338ca;
-  --ifm-color-primary-darker: #3f36c0;
-  --ifm-color-primary-darkest: #342da0;
-  --ifm-color-primary-light: #6860ea;
-  --ifm-color-primary-lighter: #746df0;
-  --ifm-color-primary-lightest: #9a95f4;
-  --ifm-code-font-size: 95%;
+  /* البنفسجي وأدرجه */
+  --lak-violet-700: #4b3dc9;
+  --lak-violet-600: #5a4be0;
+  --lak-violet: #7162f8;
+  --lak-violet-400: #8f83fa;
+  --lak-violet-200: #cdc7fe;
+  --lak-violet-100: #ecebff;
+  --lak-violet-050: #f4f3ff;
+
+  /* الأسطح */
+  --lak-page: #f7f9ff;
+  --lak-surface: #ffffff;
+  --lak-surface-muted: #fbfcff;
+
+  /* النصوص */
+  --lak-ink: #1c1f2e;
+  --lak-ink-soft: #464b60;
+  --lak-muted: #6e7387;
+
+  /* الحدود */
+  --lak-border: #e7eaf5;
+  --lak-border-strong: #d7dcee;
+
+  /* الزوايا */
+  --lak-radius-sm: 10px;
+  --lak-radius: 14px;
+  --lak-radius-lg: 18px;
+  --lak-pill: 999px;
+
+  /* الظلال */
+  --lak-shadow-xs: 0 1px 2px rgba(28, 31, 46, 0.05);
+  --lak-shadow-sm: 0 2px 10px rgba(28, 31, 46, 0.05);
+  --lak-shadow: 0 12px 30px rgba(53, 48, 110, 0.08);
+  --lak-shadow-violet: 0 12px 26px rgba(113, 98, 248, 0.22);
+
+  /* الخطوط */
+  --ifm-font-family-base: 'Alexandria', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-heading-font-family: 'Alexandria', 'Tajawal', system-ui, sans-serif;
+  --ifm-font-family-monospace: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --ifm-font-size-base: 105%;
+  --ifm-line-height-base: 1.85;
+  --ifm-heading-font-weight: 700;
+
+  /* ألوان Docusaurus */
+  --ifm-color-primary: #7162f8;
+  --ifm-color-primary-dark: #5a4be0;
+  --ifm-color-primary-darker: #4f41cf;
+  --ifm-color-primary-darkest: #4b3dc9;
+  --ifm-color-primary-light: #8a7cfa;
+  --ifm-color-primary-lighter: #9c90fb;
+  --ifm-color-primary-lightest: #cdc7fe;
+
+  --ifm-background-color: var(--lak-page);
+  --ifm-background-surface-color: var(--lak-surface);
+  --ifm-font-color-base: var(--lak-ink);
+  --ifm-heading-color: var(--lak-ink);
+  --ifm-color-content: var(--lak-ink);
+  --ifm-color-content-secondary: var(--lak-muted);
+
+  --ifm-link-color: var(--lak-violet-600);
+  --ifm-link-hover-color: var(--lak-violet-700);
+  --ifm-link-decoration: underline;
+  --ifm-link-hover-decoration: underline;
+
+  --ifm-global-radius: var(--lak-radius-sm);
+  --ifm-global-shadow-lw: var(--lak-shadow-xs);
+  --ifm-global-shadow-md: var(--lak-shadow-sm);
+  --ifm-global-shadow-tl: var(--lak-shadow);
+
+  --ifm-toc-border-color: var(--lak-border);
+  --ifm-color-emphasis-100: #f4f6fc;
+  --ifm-color-emphasis-200: #eef1f9;
+  --ifm-color-emphasis-300: var(--lak-border);
+  --ifm-color-emphasis-600: #8b90a3;
+  --ifm-color-emphasis-700: var(--lak-muted);
+  --ifm-color-emphasis-800: var(--lak-ink-soft);
+
+  --ifm-navbar-height: 68px;
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.88);
+  --ifm-navbar-shadow: 0 1px 0 var(--lak-border);
+  --ifm-navbar-padding-horizontal: 1.25rem;
+  --ifm-navbar-item-padding-horizontal: 0.85rem;
+
+  --ifm-footer-background-color: var(--lak-surface);
+  --ifm-footer-color: var(--lak-muted);
+  --ifm-footer-link-color: var(--lak-violet-600);
+  --ifm-footer-link-hover-color: var(--lak-violet-700);
+  --ifm-footer-padding-vertical: 2rem;
+
+  --ifm-menu-color: var(--lak-ink-soft);
+  --ifm-menu-color-active: var(--lak-violet-700);
+  --ifm-menu-color-background-active: var(--lak-violet-100);
+  --ifm-menu-color-background-hover: var(--lak-violet-050);
+  --ifm-menu-link-padding-vertical: 0.5rem;
+  --ifm-menu-link-padding-horizontal: 0.85rem;
+
+  --ifm-breadcrumb-color-active: var(--lak-violet-700);
+  --ifm-breadcrumb-item-background-active: var(--lak-violet-100);
+  --ifm-breadcrumb-padding-horizontal: 0.7rem;
+  --ifm-breadcrumb-border-radius: var(--lak-pill);
+
+  --ifm-code-background: var(--lak-violet-050);
+  --ifm-code-color: var(--lak-violet-700);
+  --ifm-code-font-size: 92%;
+  --ifm-pre-background: #f9f8ff;
+  --ifm-pre-padding: 1.1rem 1.2rem;
+  --ifm-code-border-radius: var(--lak-radius);
+
+  --ifm-card-background-color: var(--lak-surface);
+  --ifm-card-border-radius: var(--lak-radius-lg);
+
+  --ifm-table-border-color: var(--lak-border);
+  --ifm-table-head-background: var(--lak-violet-050);
+  --ifm-table-stripe-background: var(--lak-surface-muted);
+
+  --doc-sidebar-width: 300px;
+  --ifm-toc-padding-vertical: 0.35rem;
 }
+
+/* ============================================================
+   2) رموز الهوية — الوضع الليلي
+   ============================================================ */
 [data-theme='dark'] {
-  --ifm-color-primary: #a5a0ff;
-  --ifm-color-primary-dark: #8c86ff;
-  --ifm-color-primary-darker: #7f78ff;
-  --ifm-color-primary-darkest: #5a52ff;
-  --ifm-color-primary-light: #bdb9ff;
-  --ifm-color-primary-lighter: #c9c6ff;
-  --ifm-color-primary-lightest: #e6e5ff;
+  --lak-page: #0f1017;
+  --lak-surface: #171926;
+  --lak-surface-muted: #1b1e2c;
+
+  --lak-ink: #e9eaf3;
+  --lak-ink-soft: #c3c6d6;
+  --lak-muted: #9aa0b8;
+
+  --lak-border: #262a3d;
+  --lak-border-strong: #333850;
+
+  --lak-violet-050: #1e2036;
+  --lak-violet-100: #272547;
+  --lak-violet-200: #3a3670;
+
+  --lak-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --lak-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --lak-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --lak-shadow-violet: 0 12px 26px rgba(113, 98, 248, 0.3);
+
+  --ifm-color-primary: #a99ffc;
+  --ifm-color-primary-dark: #8e82fb;
+  --ifm-color-primary-darker: #8073fa;
+  --ifm-color-primary-darkest: #5a49f6;
+  --ifm-color-primary-light: #c4bcfd;
+  --ifm-color-primary-lighter: #d2ccfe;
+  --ifm-color-primary-lightest: #ecebff;
+
+  --ifm-background-color: var(--lak-page);
+  --ifm-background-surface-color: var(--lak-surface);
+  --ifm-font-color-base: var(--lak-ink);
+  --ifm-heading-color: var(--lak-ink);
+
+  --ifm-link-color: #b7aefc;
+  --ifm-link-hover-color: #cdc7fe;
+
+  --ifm-color-emphasis-100: #1b1e2c;
+  --ifm-color-emphasis-200: #232739;
+  --ifm-color-emphasis-300: var(--lak-border);
+  --ifm-color-emphasis-600: #7d8299;
+  --ifm-color-emphasis-700: var(--lak-muted);
+  --ifm-color-emphasis-800: var(--lak-ink-soft);
+
+  --ifm-navbar-background-color: rgba(15, 16, 23, 0.85);
+  --ifm-navbar-shadow: 0 1px 0 var(--lak-border);
+
+  --ifm-footer-background-color: var(--lak-surface);
+  --ifm-footer-color: var(--lak-muted);
+
+  --ifm-menu-color: var(--lak-ink-soft);
+  --ifm-menu-color-active: #cdc7fe;
+  --ifm-menu-color-background-active: var(--lak-violet-100);
+  --ifm-menu-color-background-hover: var(--lak-violet-050);
+
+  --ifm-breadcrumb-color-active: #cdc7fe;
+  --ifm-breadcrumb-item-background-active: var(--lak-violet-100);
+
+  --ifm-code-background: var(--lak-violet-050);
+  --ifm-code-color: #cdc7fe;
+  --ifm-pre-background: #14161f;
+  --ifm-table-head-background: var(--lak-violet-050);
+  --ifm-table-stripe-background: var(--lak-surface-muted);
 }
-.hero-lak { background: linear-gradient(135deg, #3730a3, #6d28d9); color: #fff; padding: 3rem 1rem; text-align: center; }
-.hero-lak h1 { color: #fff; font-size: 2.4rem; }
-.search-big { display: flex; max-width: 640px; margin: 1.5rem auto 0; gap: 0.5rem; }
-.search-big input { flex: 1; font: inherit; font-size: 1.15rem; padding: 0.9rem 1.1rem; border-radius: 12px; border: 0; }
-.search-big button { font: inherit; border: 0; border-radius: 12px; padding: 0 1.4rem; background: #fff; color: #3730a3; font-weight: 700; cursor: pointer; }
-.cards-lak { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin: 2rem 0; }
-.card-lak { border: 1px solid var(--ifm-color-emphasis-300); border-radius: 14px; padding: 1.1rem; text-decoration: none !important; color: inherit; background: var(--ifm-background-surface-color); transition: transform .15s, box-shadow .15s; }
-.card-lak:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18); }
-.card-lak h3 { margin: 0 0 0.3rem; color: var(--ifm-color-primary); }
-.card-lak p { margin: 0; font-size: 0.92rem; color: var(--ifm-color-emphasis-700); }
+
+/* ============================================================
+   3) الأساس
+   ============================================================ */
+html {
+  background-color: var(--lak-page);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--lak-page);
+  color: var(--lak-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--lak-violet-200);
+  color: var(--lak-ink);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--lak-violet-400);
+  outline-offset: 2px;
+  border-radius: var(--lak-radius-sm);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: 0;
+  color: var(--ifm-heading-color);
+}
+
+.markdown > h1 {
+  font-size: 1.9rem;
+  line-height: 1.5;
+}
+
+.markdown > h2 {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  margin-top: 2.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--lak-border);
+}
+
+.markdown > h3 {
+  font-size: 1.15rem;
+  margin-top: 1.9rem;
+}
+
+.markdown a:not(.card-lak):not(.button) {
+  text-decoration-color: var(--lak-violet-200);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.markdown a:not(.card-lak):not(.button):hover {
+  text-decoration-color: var(--lak-violet-600);
+}
+
+.markdown img {
+  border-radius: var(--lak-radius);
+  border: 1px solid var(--lak-border);
+  box-shadow: var(--lak-shadow-sm);
+  background: var(--lak-surface);
+}
+
+/* ============================================================
+   4) الشريط العلوي
+   ============================================================ */
+.navbar {
+  background-color: var(--ifm-navbar-background-color);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: none;
+  border-bottom: 1px solid var(--lak-border);
+  padding-inline: var(--ifm-navbar-padding-horizontal);
+}
+
+.navbar__brand {
+  gap: 0.55rem;
+  margin-inline-end: 1rem;
+}
+
+.navbar__logo {
+  height: 32px;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--lak-radius-sm);
+  background: var(--lak-violet-050);
+  padding: 4px;
+}
+
+.navbar__logo img {
+  border-radius: 8px;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--lak-ink);
+}
+
+.navbar__link {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--lak-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--lak-ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  background: var(--lak-violet-050);
+  color: var(--lak-violet-700);
+}
+
+.navbar__items--right .navbar__link:hover {
+  background: var(--lak-violet-050);
+}
+
+.navbar__toggle {
+  color: var(--lak-ink);
+}
+
+/* ============================================================
+   5) البحث
+   ============================================================ */
+.navbar__search-input,
+.navbar__search input[type='search'] {
+  height: 40px;
+  padding-inline: 1rem 2.2rem;
+  border-radius: var(--lak-pill);
+  border: 1px solid var(--lak-border);
+  background-color: var(--lak-surface);
+  color: var(--lak-ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  box-shadow: var(--lak-shadow-xs);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.navbar__search-input::placeholder,
+.navbar__search input[type='search']::placeholder {
+  color: var(--lak-muted);
+}
+
+.navbar__search-input:focus,
+.navbar__search input[type='search']:focus {
+  outline: none;
+  border-color: var(--lak-violet-400);
+  box-shadow: 0 0 0 4px rgba(113, 98, 248, 0.14);
+}
+
+/* نافذة البحث (إضافة البحث المحلي) */
+.aa-DetachedContainer {
+  border-radius: var(--lak-radius-lg);
+  background: var(--lak-surface);
+  box-shadow: var(--lak-shadow);
+}
+
+.aa-DetachedFormContainer {
+  border-bottom: 1px solid var(--lak-border);
+  padding: 0.75rem 1rem;
+}
+
+.aa-Input {
+  font-family: inherit;
+  border-radius: var(--lak-pill);
+  border: 1px solid var(--lak-border);
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+}
+
+.aa-Panel {
+  border-radius: var(--lak-radius);
+}
+
+.aa-Item {
+  border-radius: var(--lak-radius-sm);
+}
+
+.aa-Item[aria-selected='true'] {
+  background: var(--lak-violet-050);
+}
+
+/* ============================================================
+   6) القائمة الجانبية
+   ============================================================ */
+.theme-doc-sidebar-container {
+  background: var(--lak-surface);
+  border-inline-end: 1px solid var(--lak-border);
+}
+
+.theme-doc-sidebar-menu {
+  padding: 1rem 0.6rem 2rem;
+  font-size: 0.94rem;
+}
+
+.menu__list .menu__list {
+  margin-inline-start: 0.6rem;
+  padding-inline-start: 0.4rem;
+  border-inline-start: 1px solid var(--lak-border);
+}
+
+.menu__link {
+  border-radius: var(--lak-radius-sm);
+  color: var(--lak-ink-soft);
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu__link:hover {
+  background: var(--ifm-menu-color-background-hover);
+  color: var(--lak-violet-700);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--ifm-menu-color-background-active);
+  color: var(--ifm-menu-color-active);
+  font-weight: 600;
+}
+
+.menu__list-item-collapsible {
+  border-radius: var(--lak-radius-sm);
+}
+
+.menu__list-item-collapsible:hover {
+  background: var(--ifm-menu-color-background-hover);
+}
+
+.menu__list-item-collapsible--active,
+.menu__list-item-collapsible--active:hover {
+  background: transparent;
+}
+
+.menu__caret:before,
+.menu__link--sublist-caret:after {
+  opacity: 0.55;
+}
+
+.menu__list-item-collapsible .menu__link {
+  font-weight: 600;
+  color: var(--lak-ink);
+}
+
+.theme-doc-sidebar-item-category > .menu__list-item-collapsible > .menu__link:hover {
+  color: var(--lak-violet-700);
+}
+
+/* ============================================================
+   7) فهرس الصفحة (On this page)
+   ============================================================ */
+.table-of-contents {
+  font-size: 0.87rem;
+  padding-inline-start: 0;
+  border-inline-start: 1px solid var(--lak-border);
+}
+
+.table-of-contents__link {
+  display: block;
+  padding: 0.25rem 0.7rem;
+  color: var(--lak-muted);
+  border-radius: var(--lak-radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.table-of-contents__link:hover {
+  color: var(--lak-violet-700);
+  background: var(--lak-violet-050);
+  text-decoration: none;
+}
+
+.table-of-contents__link--active {
+  color: var(--lak-violet-700);
+  font-weight: 600;
+  background: var(--lak-violet-100);
+}
+
+.table-of-contents__left-border {
+  border: 0;
+}
+
+/* ============================================================
+   8) مسار التنقل (Breadcrumbs)
+   ============================================================ */
+.breadcrumbs__item .breadcrumbs__link {
+  color: var(--lak-muted);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--lak-pill);
+  background: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.breadcrumbs__item .breadcrumbs__link:hover {
+  background: var(--lak-violet-050);
+  color: var(--lak-violet-700);
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: var(--lak-violet-100);
+  color: var(--lak-violet-700);
+  font-weight: 600;
+}
+
+/* ============================================================
+   9) الأزرار والشارات
+   ============================================================ */
+.button {
+  border-radius: var(--lak-pill);
+  font-family: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-width: 1px;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease, border-color 0.15s ease;
+}
+
+.button--sm {
+  padding: 0.35rem 1rem;
+  font-size: 0.82rem;
+}
+
+.button--primary {
+  background: var(--lak-violet);
+  border-color: var(--lak-violet);
+  color: #fff;
+  box-shadow: var(--lak-shadow-violet);
+}
+
+.button--primary:hover {
+  background: var(--lak-violet-600);
+  border-color: var(--lak-violet-600);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.button--outline.button--primary {
+  background: transparent;
+  color: var(--lak-violet-700);
+  border-color: var(--lak-violet-200);
+  box-shadow: none;
+}
+
+.button--outline.button--primary:hover {
+  background: var(--lak-violet-100);
+  border-color: var(--lak-violet-400);
+  color: var(--lak-violet-700);
+}
+
+[data-theme='dark'] .button--outline.button--primary {
+  color: #cdc7fe;
+  border-color: var(--lak-violet-200);
+}
+
+[data-theme='dark'] .button--outline.button--primary:hover {
+  background: var(--lak-violet-100);
+}
+
+.badge {
+  border-radius: var(--lak-pill);
+  padding: 0.3em 0.75em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+.badge--primary {
+  background: var(--lak-violet-100);
+  color: var(--lak-violet-700);
+}
+
+.badge--success {
+  background: #e6f7ee;
+  color: #0f7a45;
+}
+
+.badge--warning {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+
+[data-theme='dark'] .badge--primary {
+  background: var(--lak-violet-100);
+  color: #cdc7fe;
+}
+
+[data-theme='dark'] .badge--success {
+  background: rgba(23, 166, 115, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme='dark'] .badge--warning {
+  background: rgba(233, 167, 44, 0.16);
+  color: #f2c46b;
+}
+
+/* ============================================================
+   10) أكواد
+   ============================================================ */
+code {
+  background-color: var(--ifm-code-background);
+  color: var(--ifm-code-color);
+  border: 1px solid var(--lak-border);
+  border-radius: 6px;
+  padding: 0.12em 0.4em;
+  font-size: var(--ifm-code-font-size);
+  vertical-align: baseline;
+  unicode-bidi: isolate;
+}
+
+.theme-code-block {
+  background-color: var(--ifm-pre-background) !important;
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius);
+  box-shadow: var(--lak-shadow-xs);
+  direction: ltr;
+  text-align: left;
+}
+
+.theme-code-block pre {
+  background: transparent !important;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.theme-code-block code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.theme-code-block-highlighted-line {
+  background: var(--lak-violet-050);
+  border-inline-start: 2px solid var(--lak-violet-400);
+}
+
+div[class^='codeBlockTitle'] {
+  background: var(--lak-violet-050);
+  border-bottom: 1px solid var(--lak-border);
+  color: var(--lak-ink-soft);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+}
+
+/* ============================================================
+   11) التنبيهات (ومنها شريط «تحتاج مراجعة»)
+   ============================================================ */
+.alert {
+  border-radius: var(--lak-radius);
+  border: 1px solid var(--lak-border);
+  border-inline-start-width: 4px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--lak-shadow-xs);
+  font-size: 0.96rem;
+}
+
+.alert__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 0.35rem;
+}
+
+.alert__heading svg {
+  flex-shrink: 0;
+}
+
+.alert p:last-child,
+.alert ul:last-child {
+  margin-bottom: 0;
+}
+
+.alert--secondary {
+  background: var(--lak-surface-muted);
+  border-color: var(--lak-border);
+  border-inline-start-color: var(--lak-border-strong);
+  color: var(--lak-ink-soft);
+}
+
+.alert--info {
+  background: var(--lak-violet-050);
+  border-color: var(--lak-violet-100);
+  border-inline-start-color: var(--lak-violet);
+  color: var(--lak-violet-700);
+}
+
+.alert--success {
+  background: #f0faf5;
+  border-color: #d3f0e1;
+  border-inline-start-color: #17a673;
+  color: #0f6b41;
+}
+
+.alert--warning {
+  background: #fff9ec;
+  border-color: #f7e4b8;
+  border-inline-start-color: #e9a72c;
+  color: #7a5312;
+}
+
+.alert--danger {
+  background: #fff4f4;
+  border-color: #f8d4d4;
+  border-inline-start-color: #e5484d;
+  color: #8f2328;
+}
+
+[data-theme='dark'] .alert--secondary {
+  background: var(--lak-surface-muted);
+  border-color: var(--lak-border);
+  color: var(--lak-ink-soft);
+}
+
+[data-theme='dark'] .alert--info {
+  background: var(--lak-violet-050);
+  border-color: var(--lak-violet-100);
+  color: #cdc7fe;
+}
+
+[data-theme='dark'] .alert--success {
+  background: rgba(23, 166, 115, 0.12);
+  border-color: rgba(23, 166, 115, 0.28);
+  color: #8ee8c0;
+}
+
+[data-theme='dark'] .alert--warning {
+  background: rgba(233, 167, 44, 0.12);
+  border-color: rgba(233, 167, 44, 0.28);
+  color: #f4cd85;
+}
+
+[data-theme='dark'] .alert--danger {
+  background: rgba(229, 72, 77, 0.12);
+  border-color: rgba(229, 72, 77, 0.28);
+  color: #f7a6a9;
+}
+
+/* ============================================================
+   12) الجداول والاقتباسات
+   ============================================================ */
+.markdown table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius);
+  overflow: hidden;
+  display: table;
+  width: 100%;
+}
+
+.markdown table thead tr {
+  background: var(--ifm-table-head-background);
+}
+
+.markdown table th,
+.markdown table td {
+  border: 0;
+  border-bottom: 1px solid var(--lak-border);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.93rem;
+}
+
+.markdown table tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown blockquote {
+  border-inline-start: 4px solid var(--lak-violet-200);
+  background: var(--lak-violet-050);
+  border-radius: var(--lak-radius);
+  color: var(--lak-ink-soft);
+  padding: 0.9rem 1.1rem;
+  margin: 1.4rem 0;
+}
+
+/* ============================================================
+   13) التنقل بين الصفحات
+   ============================================================ */
+.pagination-nav {
+  gap: 1rem;
+}
+
+.pagination-nav__link {
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius-lg);
+  background: var(--lak-surface);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--lak-shadow-xs);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--lak-violet-200);
+  box-shadow: var(--lak-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.pagination-nav__sublabel {
+  color: var(--lak-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.pagination-nav__label {
+  color: var(--lak-violet-700);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+/* ============================================================
+   14) تذييل الصفحة
+   ============================================================ */
+.footer {
+  background-color: var(--ifm-footer-background-color);
+  border-top: 1px solid var(--lak-border);
+  color: var(--ifm-footer-color);
+  padding-block: var(--ifm-footer-padding-vertical);
+}
+
+.footer__copyright {
+  font-size: 0.85rem;
+  color: var(--lak-muted);
+}
+
+.footer__link-item {
+  color: var(--lak-violet-600);
+}
+
+.footer__link-item:hover {
+  color: var(--lak-violet-700);
+}
+
+/* ============================================================
+   15) الصفحة الرئيسية
+   ============================================================ */
+.hero-lak {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7b6dfa 0%, #7162f8 42%, #5a4be0 100%);
+  color: #fff;
+  padding: 4.5rem 1.25rem 3.75rem;
+  text-align: center;
+}
+
+.hero-lak::before,
+.hero-lak::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-lak::before {
+  width: 420px;
+  height: 420px;
+  inset-inline-start: -140px;
+  top: -190px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 68%);
+}
+
+.hero-lak::after {
+  width: 520px;
+  height: 520px;
+  inset-inline-end: -180px;
+  bottom: -300px;
+  background: radial-gradient(circle, rgba(236, 235, 255, 0.28), transparent 70%);
+}
+
+.hero-lak > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-lak h1 {
+  color: #fff;
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.hero-lak p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.95rem, 2vw, 1.08rem);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.search-big {
+  display: flex;
+  max-width: 620px;
+  margin: 1.9rem auto 0;
+  gap: 0.5rem;
+  background: #fff;
+  padding: 0.4rem;
+  border-radius: var(--lak-pill);
+  box-shadow: 0 16px 40px rgba(37, 26, 120, 0.28);
+}
+
+.search-big input {
+  flex: 1;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--lak-pill);
+  border: 0;
+  background: transparent;
+  color: var(--lak-ink);
+  min-width: 0;
+}
+
+.search-big input::placeholder {
+  color: var(--lak-muted);
+}
+
+.search-big input:focus {
+  outline: none;
+}
+
+.search-big button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: var(--lak-pill);
+  padding: 0 1.6rem;
+  background: var(--lak-violet);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.search-big button:hover {
+  background: var(--lak-violet-600);
+}
+
+.hero-lak + main.container {
+  padding-top: 2.5rem !important;
+}
+
+main.container > h2 {
+  font-size: 1.3rem;
+  margin: 1.8rem 0 1rem;
+}
+
+main.container > h2:first-of-type {
+  margin-top: 0;
+}
+
+.cards-lak {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1.1rem;
+  margin: 0 0 2.5rem;
+}
+
+.card-lak {
+  display: block;
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius-lg);
+  padding: 1.3rem 1.35rem;
+  text-decoration: none !important;
+  color: inherit;
+  background: var(--lak-surface);
+  box-shadow: var(--lak-shadow-xs);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card-lak:hover {
+  transform: translateY(-3px);
+  border-color: var(--lak-violet-200);
+  box-shadow: var(--lak-shadow);
+}
+
+.card-lak h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--lak-violet-700);
+}
+
+.card-lak p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--lak-muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   16) الجوال
+   ============================================================ */
+@media (max-width: 996px) {
+  :root {
+    --ifm-navbar-height: 62px;
+  }
+
+  .navbar__link {
+    padding: 0.55rem 0.9rem;
+    margin: 0.1rem 0;
+  }
+
+  .navbar-sidebar {
+    background: var(--lak-surface);
+  }
+
+  .navbar-sidebar__brand {
+    border-bottom: 1px solid var(--lak-border);
+    box-shadow: none;
+  }
+
+  .navbar-sidebar__item {
+    padding: 0.5rem;
+  }
+
+  .theme-doc-sidebar-container {
+    border: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-lak {
+    padding: 3rem 1rem 2.75rem;
+  }
+
+  .search-big {
+    flex-direction: column;
+    border-radius: var(--lak-radius-lg);
+    padding: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .search-big button {
+    padding: 0.75rem 1rem;
+    width: 100%;
+  }
+
+  .search-big input {
+    text-align: center;
+    padding: 0.65rem 1rem;
+  }
+
+  .cards-lak {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .markdown > h1 {
+    font-size: 1.6rem;
+  }
+
+  .markdown > h2 {
+    font-size: 1.25rem;
+  }
+
+  .markdown img {
+    border-radius: var(--lak-radius-sm);
+  }
+
+  .pagination-nav {
+    gap: 0.75rem;
+  }
+}

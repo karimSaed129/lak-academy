@@ -2229,3 +2229,16 @@ a.navbar__link[href^='https://store.lak.sa']::after {
 .section-box__title {
   font-size: 1.05rem;
 }
+
+/* فهرس الصفحة: بلا خط سفلي، أصغر وأهدأ */
+.table-of-contents a,
+.table-of-contents__link {
+  text-decoration: none !important;
+}
+.table-of-contents {
+  font-size: 0.82rem;
+}
+.table-of-contents__link {
+  padding: 0.3rem 0.7rem;
+  line-height: 1.6;
+}

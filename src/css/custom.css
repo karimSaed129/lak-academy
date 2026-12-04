@@ -100,7 +100,9 @@
   --ifm-color-emphasis-800: var(--lak-ink-soft);
 
   --ifm-navbar-height: 68px;
-  --ifm-navbar-background-color: rgba(255, 255, 255, 0.88);
+  --lak-nav-tint: #ecebff;
+  --lak-hero-tint: #e6e3ff;
+  --ifm-navbar-background-color: var(--lak-nav-tint);
   --ifm-navbar-shadow: 0 1px 0 var(--lak-border);
   --ifm-navbar-padding-horizontal: 1.25rem;
   --ifm-navbar-item-padding-horizontal: 0.85rem;
@@ -188,7 +190,9 @@
   --ifm-color-emphasis-700: var(--lak-muted);
   --ifm-color-emphasis-800: var(--lak-ink-soft);
 
-  --ifm-navbar-background-color: rgba(15, 16, 23, 0.85);
+  --lak-nav-tint: #1a1b30;
+  --lak-hero-tint: #20213d;
+  --ifm-navbar-background-color: var(--lak-nav-tint);
   --ifm-navbar-shadow: 0 1px 0 var(--lak-border);
 
   --ifm-footer-background-color: var(--lak-surface);
@@ -1343,5 +1347,655 @@ main.container > h2:first-of-type {
 
   .section-panel__arrow {
     margin-inline-start: auto;
+  }
+}
+
+/* ============================================================
+   18) تخطيط مركز المساعدة (على نمط مراكز المساعدة الحديثة)
+   شريط علوي بلون هادئ، بطاقة بحث كبيرة، تبويبات كبسولية،
+   أقسام قابلة للفتح، وبطاقات للعنوان والمقال والقائمة الجانبية.
+   ============================================================ */
+
+/* --- الشريط العلوي --- */
+.navbar {
+  background-color: var(--lak-nav-tint);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
+}
+
+.navbar__link {
+  color: var(--lak-ink);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  background: rgba(113, 98, 248, 0.14);
+  color: var(--lak-violet-700);
+}
+
+[data-theme='dark'] .navbar__link:hover,
+[data-theme='dark'] .navbar__link--active {
+  color: #cdc7fe;
+}
+
+.navbar__logo {
+  background: var(--lak-surface);
+}
+
+a.navbar__link[href^='https://store.lak.sa'] {
+  background: var(--lak-violet);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+}
+
+a.navbar__link[href^='https://store.lak.sa']:hover {
+  background: var(--lak-violet-600);
+  color: #fff;
+}
+
+a.navbar__link[href^='https://store.lak.sa']::after {
+  display: none;
+}
+
+/* --- الرئيسية: بطاقة البحث --- */
+.hc-page {
+  max-width: 1140px;
+  padding: 1.5rem 1rem 3.5rem;
+}
+
+.hero-lak {
+  overflow: visible;
+  background: var(--lak-hero-tint);
+  color: var(--lak-ink);
+  border-radius: 28px;
+  padding: 4rem 1.5rem 4.25rem;
+  text-align: center;
+}
+
+.hero-lak::before,
+.hero-lak::after {
+  display: none;
+}
+
+.hero-lak h1 {
+  color: var(--lak-ink);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 0.7rem;
+}
+
+.hero-lak p {
+  color: var(--lak-muted);
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  max-width: 520px;
+}
+
+.search-big {
+  position: relative;
+  align-items: center;
+  max-width: 880px;
+  width: 100%;
+  margin: 2rem auto 0;
+  padding: 0.45rem;
+  border-radius: var(--lak-radius);
+  border: 1px solid var(--lak-border);
+  background: var(--lak-surface);
+  box-shadow: var(--lak-shadow-sm);
+}
+
+.search-big__icon {
+  flex: none;
+  color: var(--lak-muted);
+  margin-inline: 0.85rem 0.1rem;
+}
+
+.search-big input {
+  padding: 0.8rem 0.5rem;
+  border-radius: var(--lak-radius-sm);
+  text-align: start;
+}
+
+.search-big button {
+  border-radius: var(--lak-radius-sm);
+  padding: 0.7rem 1.5rem;
+}
+
+.hero-lak + .hc {
+  margin-top: 2.25rem;
+}
+
+/* --- تبويبات كبسولية --- */
+.hc-tabs {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding: 0.15rem 0.05rem 0.9rem;
+  scrollbar-width: none;
+}
+
+.hc-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.hc-tab {
+  appearance: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+  cursor: pointer;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--lak-pill);
+  border: 1px solid var(--lak-border);
+  background: var(--lak-surface);
+  color: var(--lak-ink);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hc-tab:hover {
+  border-color: var(--lak-violet-200);
+  color: var(--lak-violet-700);
+}
+
+.hc-tab--active,
+.hc-tab--active:hover {
+  background: var(--lak-violet);
+  border-color: var(--lak-violet);
+  color: #fff;
+}
+
+/* --- شجرة الأقسام --- */
+.hc-tree {
+  background: var(--lak-surface);
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius-lg);
+  overflow: hidden;
+}
+
+.hc-section + .hc-section {
+  border-top: 1px solid var(--lak-border);
+}
+
+.hc-section__head {
+  appearance: none;
+  font: inherit;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 1.5rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: start;
+  color: var(--lak-ink);
+  transition: background-color 0.15s ease;
+}
+
+.hc-section__head:hover {
+  background: var(--lak-violet-050);
+}
+
+.hc-section__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.hc-section__title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--lak-ink);
+}
+
+.hc-section--open .hc-section__title {
+  color: var(--lak-violet-700);
+}
+
+[data-theme='dark'] .hc-section--open .hc-section__title {
+  color: #cdc7fe;
+}
+
+.hc-section__desc {
+  font-size: 0.82rem;
+  color: var(--lak-muted);
+  line-height: 1.6;
+}
+
+.hc-section__count {
+  flex: none;
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lak-violet-700);
+  background: var(--lak-violet-050);
+  border-radius: var(--lak-pill);
+  padding: 0.15rem 0.6rem;
+}
+
+[data-theme='dark'] .hc-section__count {
+  color: #cdc7fe;
+}
+
+.hc-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--lak-border-strong);
+  color: var(--lak-ink-soft);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.hc-section__head:hover .hc-toggle,
+.hc-section--open .hc-toggle {
+  border-color: var(--lak-violet);
+  color: var(--lak-violet);
+}
+
+.hc-section__body {
+  padding: 0.1rem 1.5rem 1.4rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.hc-group__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--lak-ink);
+  margin-bottom: 0.35rem;
+}
+
+.hc-group__title::before {
+  content: '';
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lak-violet);
+}
+
+.hc-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 1.35rem;
+  display: grid;
+}
+
+.hc-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  padding: 0.5rem 0.6rem;
+  margin-inline: -0.6rem;
+  border-radius: var(--lak-radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--lak-ink-soft);
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hc-link:hover {
+  background: var(--lak-violet-050);
+  color: var(--lak-violet-700);
+}
+
+[data-theme='dark'] .hc-link:hover {
+  color: #cdc7fe;
+}
+
+.hc-all {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--lak-violet-700);
+  text-decoration: none !important;
+}
+
+[data-theme='dark'] .hc-all {
+  color: #cdc7fe;
+}
+
+.hc-all:hover {
+  text-decoration: underline !important;
+}
+
+.hc-empty {
+  padding: 1.5rem;
+  margin: 0;
+  color: var(--lak-muted);
+}
+
+/* --- صفحات الأقسام والمقالات: تخطيط بعمودين --- */
+.theme-doc-sidebar-container {
+  background: transparent;
+  border-inline-end: 0;
+  padding-block: 1.5rem 1.5rem;
+}
+
+[class*='sidebar_'][class*='sidebar_']:not([class*='sidebarItem']) {
+  --lak-sb-pad: 1.25rem;
+}
+
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.25rem 0 0.8rem 0;
+  margin-inline: 0.4rem 0.5rem;
+  padding: 0.15rem 0.95rem;
+  background: var(--lak-surface);
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius);
+  color: var(--lak-muted);
+  box-shadow: var(--lak-shadow-xs);
+}
+
+.sidebar-search:focus-within {
+  border-color: var(--lak-violet-400);
+}
+
+.sidebar-search input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.88rem;
+  border: 0;
+  background: transparent;
+  color: var(--lak-ink);
+  padding: 0.7rem 0;
+}
+
+.sidebar-search input:focus {
+  outline: none;
+}
+
+.theme-doc-sidebar-menu {
+  background: var(--lak-surface);
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius-lg);
+  padding: 0.7rem 0.6rem 0.9rem;
+  margin-inline: 0.4rem 0.5rem;
+  flex: 0 1 auto;
+  align-self: stretch;
+  max-height: calc(100vh - var(--ifm-navbar-height) - 6rem);
+}
+
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-category + .theme-doc-sidebar-item-category,
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-link {
+  margin-top: 0.1rem;
+}
+
+.menu__link {
+  text-decoration: none !important;
+}
+
+.menu__caret {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--lak-border-strong);
+  margin-inline-end: 0.35rem;
+  flex: none;
+}
+
+.menu__caret:before {
+  height: 0.8rem;
+  width: 0.8rem;
+  background-size: 100% 100%;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  padding: 0.65rem 0.75rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:has(.menu__link--active) .menu__link {
+  color: var(--lak-violet-700);
+}
+
+[class*='collapseSidebarButton_'] {
+  display: none;
+}
+
+/* بطاقة المقال */
+.lak-doc-card {
+  background: var(--lak-surface);
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius-lg);
+  padding: 2rem 2.25rem 1.25rem;
+  box-shadow: var(--lak-shadow-xs);
+}
+
+.lak-doc-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  color: var(--lak-muted);
+}
+
+.lak-doc-card .markdown > header > h1 {
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.lak-doc-card h2 {
+  font-size: 1.25rem;
+}
+
+.lak-doc-card .markdown > h2 {
+  border-bottom: 0;
+  margin-top: 2rem;
+}
+
+.theme-doc-breadcrumbs {
+  margin-bottom: 1rem;
+}
+
+.breadcrumbs__link {
+  background: transparent;
+  font-size: 0.85rem;
+  color: var(--lak-muted);
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: transparent;
+  color: var(--lak-muted);
+  padding-inline: 0.4rem;
+}
+
+.pagination-nav {
+  margin-top: 1.25rem;
+}
+
+/* --- صفحة القسم: بطاقة العنوان + قائمة مرقّمة --- */
+.lak-section-page .markdown > header {
+  display: none;
+}
+
+.lak-section-head {
+  background: var(--lak-surface);
+  border: 1px solid var(--lak-border);
+  border-radius: var(--lak-radius-lg);
+  padding: 1.75rem 2rem 1.5rem;
+  box-shadow: var(--lak-shadow-xs);
+  margin-bottom: 1.25rem;
+}
+
+.lak-section-head__label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lak-muted);
+  margin-bottom: 0.2rem;
+}
+
+.lak-section-head h1 {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  margin: 0 0 0.35rem;
+}
+
+.lak-section-head p {
+  margin: 0 0 0.9rem;
+  color: var(--lak-muted);
+}
+
+.lak-section-head__count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lak-violet-700);
+  background: var(--lak-violet-050);
+  border-radius: var(--lak-pill);
+  padding: 0.25rem 0.8rem;
+}
+
+[data-theme='dark'] .lak-section-head__count {
+  color: #cdc7fe;
+}
+
+.lak-section-page .section-boxes-wrap {
+  margin-top: 0;
+}
+
+.section-panel__list {
+  counter-reset: none;
+  gap: 0;
+}
+
+.section-panel__link {
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0.9rem;
+  border-radius: var(--lak-radius);
+}
+
+.section-panel__list li + li {
+  border-top: 1px solid var(--lak-border);
+}
+
+.section-panel__num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--lak-radius-sm);
+  background: var(--lak-violet-050);
+  color: var(--lak-violet-700);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+[data-theme='dark'] .section-panel__num {
+  color: #cdc7fe;
+}
+
+.section-panel__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.section-panel__q {
+  flex: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.section-panel__excerpt {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--lak-muted);
+}
+
+.section-panel__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 996px) {
+  .theme-doc-sidebar-container {
+    padding: 0;
+  }
+
+  .hero-lak {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hc-page {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .hero-lak {
+    padding: 2.5rem 1rem 2.75rem;
+  }
+
+  .search-big {
+    flex-direction: row;
+    border-radius: var(--lak-radius);
+    padding: 0.3rem;
+    margin-top: 1.5rem;
+  }
+
+  .search-big input {
+    text-align: start;
+    padding: 0.7rem 0.4rem;
+  }
+
+  .search-big button {
+    width: auto;
+    padding: 0.6rem 1.1rem;
+  }
+
+  .hc-section__head {
+    padding: 1rem 1rem;
+    gap: 0.6rem;
+  }
+
+  .hc-section__body {
+    padding: 0.1rem 1rem 1.2rem;
+  }
+
+  .lak-doc-card {
+    padding: 1.35rem 1.1rem 0.75rem;
+  }
+
+  .lak-section-head {
+    padding: 1.35rem 1.25rem 1.2rem;
+  }
+
+  .section-panel__link {
+    gap: 0.75rem;
+    padding: 0.9rem 0.4rem;
   }
 }

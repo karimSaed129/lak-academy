@@ -102,22 +102,23 @@ export default function SectionBoxes({section}) {
               </svg>
             </button>
           </div>
-          <ul className="section-panel__list">
-            {open.items.map((q) => (
+          <ol className="section-panel__list">
+            {open.items.map((q, i) => (
               <li key={q.id}>
                 <Link className="section-panel__link" to={q.path}>
-                  <LevelBadge level={q.level} />
-                  <span className="section-panel__q">{q.question}</span>
-                  {q.review && <span className="badge badge--warning">تحتاج مراجعة</span>}
-                  <span className="section-panel__arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M14 6l-6 6 6 6" />
-                    </svg>
+                  <span className="section-panel__num" aria-hidden="true">{i + 1}</span>
+                  <span className="section-panel__body">
+                    <span className="section-panel__q">{q.question}</span>
+                    {q.excerpt && <span className="section-panel__excerpt">{q.excerpt}</span>}
+                    <span className="section-panel__tags">
+                      <LevelBadge level={q.level} />
+                      {q.review && <span className="badge badge--warning">تحتاج مراجعة</span>}
+                    </span>
                   </span>
                 </Link>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       )}
 

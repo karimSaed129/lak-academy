@@ -5,12 +5,32 @@ import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import questions from '@site/src/data/questions.json';
 import LevelBadge from '@site/src/components/LevelBadge';
+import SECTIONS from '@site/src/data/sections';
 
 // يضيف علامة المستوى، وقسم «أسئلة ذات صلة»، وزر «هل أفادتك الإجابة؟» لصفحات الأسئلة فقط
 export default function ContentWrapper(props) {
-  const {frontMatter} = useDoc();
+  const {frontMatter, metadata} = useDoc();
   const {siteConfig} = useDocusaurusContext();
-  if (!frontMatter.question) return <Content {...props} />;
+
+  // صفحة قسم: بطاقة عنوان بنفس شكل مركز المساعدة (قسم، العنوان، الوصف، عدد الأسئلة)
+  if (!frontMatter.question) {
+    const key = metadata.permalink.replace(/\/$/, '').split('/').pop();
+    const sec = SECTIONS.find((s) => s[0] === key);
+    const count = questions.filter((q) => q.sectionKey === key).length;
+    return (
+      <div className="lak-section-page">
+        {sec && (
+          <header className="lak-section-head">
+            <span className="lak-section-head__label">قسم</span>
+            <h1>{sec[1]}</h1>
+            <p>{sec[2]}</p>
+            <span className="lak-section-head__count">{count} {count === 1 ? 'سؤال' : count === 2 ? 'سؤالان' : count <= 10 ? 'أسئلة' : 'سؤالًا'}</span>
+          </header>
+        )}
+        <Content {...props} />
+      </div>
+    );
+  }
 
   const related = (frontMatter.related || [])
     .map((id) => questions.find((q) => q.id === String(id)))
@@ -21,8 +41,8 @@ export default function ContentWrapper(props) {
   const issueUrl = `https://github.com/${repo}/issues/new?title=${title}&body=${body}`;
 
   return (
-    <>
-      <p><LevelBadge level={frontMatter.level} /> <span style={{opacity: 0.7}}>{frontMatter.section}</span></p>
+    <div className="lak-doc-card">
+      <p className="lak-doc-meta"><LevelBadge level={frontMatter.level} /> <span>{frontMatter.section}</span></p>
       <Content {...props} />
       {related.length > 0 && (
         <>
@@ -40,6 +60,6 @@ export default function ContentWrapper(props) {
           أرسل ملاحظتك على GitHub
         </a>
       </div>
-    </>
+    </div>
   );
 }

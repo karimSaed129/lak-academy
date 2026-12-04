@@ -1,4 +1,5 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
+import scrollToOpened from './scrollToOpened';
 import Link from '@docusaurus/Link';
 import questions from '../data/questions.json';
 import groupsBySection from '../data/section-groups';
@@ -33,11 +34,23 @@ export default function HelpHome() {
   const [tab, setTab] = useState('all');
   const [open, setOpen] = useState(() => new Set(['home']));
 
+  const sectionRefs = useRef({});
+  const [justOpened, setJustOpened] = useState(null);
   const toggle = (key) => {
     const next = new Set(open);
-    next.has(key) ? next.delete(key) : next.add(key);
+    if (next.has(key)) {
+      next.delete(key);
+    } else {
+      next.add(key);
+      setJustOpened({key, n: Date.now()});
+    }
     setOpen(next);
   };
+  useEffect(() => {
+    if (!justOpened) return undefined;
+    const t = setTimeout(() => scrollToOpened(sectionRefs.current[justOpened.key]), 30);
+    return () => clearTimeout(t);
+  }, [justOpened]);
 
   const sections = SECTIONS.map(([key, name, desc]) => {
     const all = questions.filter((q) => q.sectionKey === key && (tab === 'all' || q.level === tab));
@@ -67,7 +80,7 @@ export default function HelpHome() {
         {sections.map((s) => {
           const isOpen = open.has(s.key);
           return (
-            <section key={s.key} className={'hc-section' + (isOpen ? ' hc-section--open' : '')}>
+            <section key={s.key} ref={(el) => { sectionRefs.current[s.key] = el; }} className={'hc-section' + (isOpen ? ' hc-section--open' : '')}>
               <button type="button" className="hc-section__head" aria-expanded={isOpen}
                 aria-controls={`hc-panel-${s.key}`} onClick={() => toggle(s.key)}>
                 <span className="hc-section__text">

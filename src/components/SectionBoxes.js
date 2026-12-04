@@ -1,4 +1,5 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
+import scrollToOpened from './scrollToOpened';
 import Link from '@docusaurus/Link';
 import questions from '../data/questions.json';
 import groupsBySection from '../data/section-groups';
@@ -54,6 +55,12 @@ export default function SectionBoxes({section}) {
 
   const [openKey, setOpenKey] = useState(null);
   const open = boxes.find((b) => b.key === openKey) || null;
+  const panelRef = useRef(null);
+  useEffect(() => {
+    if (!openKey) return undefined;
+    const t = setTimeout(() => scrollToOpened(panelRef.current), 30);
+    return () => clearTimeout(t);
+  }, [openKey]);
 
   // قسم لسه مالوش صناديق: نرجّع قايمة الأسئلة العادية
   if (boxes.length === 0) return <QuestionList section={section} />;
@@ -90,6 +97,7 @@ export default function SectionBoxes({section}) {
 
       {open && (
         <section
+          ref={panelRef}
           id={`section-panel-${section}-${open.key}`}
           className="section-panel"
           aria-label={open.title}

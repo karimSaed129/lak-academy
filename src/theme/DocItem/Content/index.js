@@ -16,15 +16,12 @@ export default function ContentWrapper(props) {
   if (!frontMatter.question) {
     const key = metadata.permalink.replace(/\/$/, '').split('/').pop();
     const sec = SECTIONS.find((s) => s[0] === key);
-    const count = questions.filter((q) => q.sectionKey === key).length;
-    return (
+        return (
       <div className="lak-section-page">
         {sec && (
           <header className="lak-section-head">
-            <span className="lak-section-head__label">قسم</span>
             <h1>{sec[1]}</h1>
             <p>{sec[2]}</p>
-            <span className="lak-section-head__count">{count} {count === 1 ? 'سؤال' : count === 2 ? 'سؤالان' : count <= 10 ? 'أسئلة' : 'سؤالًا'}</span>
           </header>
         )}
         <Content {...props} />
@@ -42,7 +39,7 @@ export default function ContentWrapper(props) {
 
   return (
     <div className="lak-doc-card">
-      <p className="lak-doc-meta"><LevelBadge level={frontMatter.level} /> <span>{frontMatter.section}</span></p>
+      <p className="lak-doc-meta"><LevelBadge level={frontMatter.level} /></p>
       <Content {...props} />
       {related.length > 0 && (
         <>

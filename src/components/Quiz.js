@@ -17,14 +17,7 @@ export default function Quiz({section}) {
     } catch (e) {}
   }, [key]);
 
-  if (questions.length === 0) {
-    return (
-      <div className={styles.box}>
-        <h3>اختبار سريع</h3>
-        <p>الاختبار سيُضاف بعد كتابة أسئلة هذا القسم.</p>
-      </div>
-    );
-  }
+  if (questions.length === 0) return null;
 
   const score = questions.filter((q, i) => answers[i] === q.answer).length;
   const submit = () => {

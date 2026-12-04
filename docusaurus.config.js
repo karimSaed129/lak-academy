@@ -70,7 +70,7 @@ const config = {
       style: 'light',
       copyright: 'أكاديمية لك. موقع ثابت بلا تتبع ولا جمع بيانات.',
     },
-    docs: { sidebar: { hideable: true } },
+    docs: { sidebar: { hideable: true, autoCollapseCategories: true } },
   },
 };
 

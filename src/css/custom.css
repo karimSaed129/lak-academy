@@ -1999,3 +1999,233 @@ a.navbar__link[href^='https://store.lak.sa']::after {
     padding: 0.9rem 0.4rem;
   }
 }
+
+/* ============================================================
+   19) تهدئة وتنسيق (نفس الهوية، عناصر أقل وتباعد موحّد)
+   مقياس التباعد: 0.5 / 1 / 1.5 / 2.5 rem — العناوين: 1.75 / 1.25 / 1.05 / 0.92
+   ============================================================ */
+
+/* روابط هادئة: بلا خط سفلي في الواجهة، الخط يظهر عند المرور فقط */
+.navbar__link,
+.navbar__title,
+.pagination-nav__link,
+.pagination-nav__label,
+.pagination-nav__sublabel,
+.section-panel__link,
+.section-panel__q,
+.section-box {
+  text-decoration: none !important;
+}
+
+/* الشريط العلوي: أخف وأوضح */
+.navbar {
+  background-color: var(--lak-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* الصفحة الرئيسية */
+.hero-lak {
+  padding: 2.75rem 1.5rem 3rem;
+}
+.hero-lak .search-big {
+  margin-top: 1.5rem;
+}
+.hero-lak + .hc {
+  margin-top: 1.5rem;
+}
+.hc-tabs {
+  padding-bottom: 0.75rem;
+}
+.hc-tab {
+  font-size: 0.86rem;
+  padding: 0.45rem 1rem;
+}
+.hc-section__head {
+  padding: 1rem 1.5rem;
+}
+.hc-section__title {
+  font-size: 1rem;
+}
+.hc-section__desc {
+  font-size: 0.8rem;
+}
+.hc-toggle {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  color: var(--lak-muted);
+}
+.hc-section__body {
+  padding: 0 1.5rem 1.25rem;
+  gap: 1rem;
+}
+.hc-group__title {
+  font-size: 0.88rem;
+  color: var(--lak-ink-soft);
+}
+.hc-link {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.88rem;
+}
+
+/* القائمة الجانبية: خفيفة، بلا بحث مكرر ولا أزرار دائرية */
+.sidebar-search {
+  display: none;
+}
+.theme-doc-sidebar-container {
+  padding-block: 1.25rem;
+}
+.theme-doc-sidebar-menu {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin-inline: 0.4rem 0.75rem;
+  font-size: 0.86rem;
+}
+.menu__caret {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  margin-inline-end: 0.25rem;
+}
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  padding: 0.5rem 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.theme-doc-sidebar-menu .menu__list .menu__list {
+  margin-inline-start: 0.4rem;
+}
+.theme-doc-sidebar-menu .menu__list .menu__list .menu__link {
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.6;
+  padding: 0.4rem 0.6rem;
+}
+.theme-doc-sidebar-menu .menu__list .menu__list .menu__link--active {
+  font-weight: 600;
+}
+
+/* المقال */
+.theme-doc-breadcrumbs {
+  margin-bottom: 0.75rem;
+}
+.breadcrumbs__item--active .breadcrumbs__link,
+.breadcrumbs__item .breadcrumbs__link {
+  background: transparent;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.82rem;
+}
+.lak-doc-card {
+  padding: 1.75rem 2rem 1rem;
+  box-shadow: none;
+}
+.lak-doc-meta {
+  margin-bottom: 0.5rem;
+}
+.lak-doc-card .markdown > header > h1 {
+  font-size: 1.6rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.lak-doc-card h2 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.6rem;
+}
+.lak-doc-card .markdown > h2 {
+  margin-top: 1.75rem;
+}
+.lak-doc-card > ul {
+  padding-inline-start: 1.25rem;
+}
+.lak-doc-card > ul a {
+  text-decoration: none;
+}
+.lak-doc-card > ul a:hover {
+  text-decoration: underline;
+}
+.lak-doc-card > div:last-child {
+  margin: 1.5rem 0 1rem !important;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lak-border);
+  font-size: 0.9rem;
+}
+.pagination-nav {
+  margin-top: 1rem;
+  gap: 1rem;
+}
+.pagination-nav__link {
+  padding: 0.85rem 1.1rem;
+  box-shadow: none;
+}
+.pagination-nav__sublabel {
+  font-size: 0.78rem;
+  color: var(--lak-muted);
+}
+.pagination-nav__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lak-ink);
+}
+
+/* صفحة القسم */
+.lak-section-head {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0.25rem 0.25rem 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.lak-section-head h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.25rem;
+}
+.lak-section-head p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.section-panel__link {
+  padding: 0.85rem 0.75rem;
+}
+.section-panel__num {
+  width: 28px;
+  height: 28px;
+  font-size: 0.82rem;
+}
+.section-panel__q {
+  font-size: 0.95rem;
+}
+.section-panel__excerpt {
+  font-size: 0.82rem;
+}
+
+@media (max-width: 996px) {
+  .lak-doc-card {
+    padding: 1.35rem 1.1rem 0.75rem;
+  }
+  .hero-lak {
+    padding: 2rem 1rem 2.25rem;
+  }
+}
+
+/* بطاقات الأقسام: ارتفاع موحّد وحجم أهدأ */
+.section-boxes {
+  align-items: stretch;
+}
+.section-box {
+  min-height: 132px;
+  padding: 1.1rem 1.25rem 1rem;
+  box-shadow: none;
+}
+.section-box__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+.section-box__title {
+  font-size: 1.05rem;
+}

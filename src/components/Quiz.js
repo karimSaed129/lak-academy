@@ -21,7 +21,7 @@ export default function Quiz({section}) {
     return (
       <div className={styles.box}>
         <h3>اختبار سريع</h3>
-        <p>الاختبار سيُضاف بعد كتابة أسئلة هذا القسم ومراجعتها. <span className="badge badge--warning">تحتاج مراجعة</span></p>
+        <p>الاختبار سيُضاف بعد كتابة أسئلة هذا القسم.</p>
       </div>
     );
   }
@@ -38,7 +38,7 @@ export default function Quiz({section}) {
   return (
     <div className={styles.box}>
       <h3>اختبار سريع</h3>
-      <p className={styles.note}>الأسئلة هنا تحتاج مراجعة من فريق لك. نتيجتك تُحفظ على جهازك فقط.</p>
+      <p className={styles.note}>نتيجتك تُحفظ على جهازك فقط.</p>
       {saved && !submitted && (
         <p className={styles.note}>آخر نتيجة لك: {saved.score} من {saved.total} ({saved.date})</p>
       )}

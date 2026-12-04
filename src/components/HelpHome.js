@@ -23,7 +23,6 @@ function ArticleLink({q}) {
     <li>
       <Link to={q.path} className="hc-link">
         <span>{q.question}</span>
-        {q.review && <span className="badge badge--warning">تحتاج مراجعة</span>}
       </Link>
     </li>
   );

@@ -23,7 +23,6 @@ export default function QuestionList({section}) {
           <li key={q.id} style={{padding: '0.6rem 0', borderBottom: '1px solid var(--ifm-color-emphasis-200)'}}>
             <LevelBadge level={q.level} />{' '}
             <Link to={q.path}>{q.question}</Link>
-            {q.review && <span className="badge badge--warning" style={{marginInlineStart: '0.5rem'}}>تحتاج مراجعة</span>}
           </li>
         ))}
       </ul>

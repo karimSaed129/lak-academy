@@ -120,7 +120,6 @@ export default function SectionBoxes({section}) {
                     {q.excerpt && <span className="section-panel__excerpt">{q.excerpt}</span>}
                     <span className="section-panel__tags">
                       <LevelBadge level={q.level} />
-                      {q.review && <span className="badge badge--warning">تحتاج مراجعة</span>}
                     </span>
                   </span>
                 </Link>
@@ -137,7 +136,6 @@ export default function SectionBoxes({section}) {
             {leftovers.map((q) => (
               <li key={q.id}>
                 <LevelBadge level={q.level} /> <Link to={q.path}>{q.question}</Link>
-                {q.review && <span className="badge badge--warning" style={{marginInlineStart: '0.5rem'}}>تحتاج مراجعة</span>}
               </li>
             ))}
           </ul>

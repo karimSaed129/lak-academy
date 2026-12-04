@@ -7,7 +7,7 @@ const matter = require('gray-matter');
 const DOCS = path.join(__dirname, '..', 'docs');
 const out = [];
 
-// أول فقرة نصية من المقال (بدون شريط المراجعة والصور والعناوين) تظهر كوصف قصير في القوائم
+// أول فقرة نصية من المقال (بدون الصور والعناوين) تظهر كوصف قصير في القوائم
 function excerptOf(md) {
   let inBlock = false;
   for (const raw of md.split(/\r?\n/)) {
@@ -38,7 +38,6 @@ for (const section of fs.readdirSync(DOCS)) {
       level: data.level,
       question: data.question,
       path: `/docs/${section}/${id}`,
-      review: !!data.needsReview,
       excerpt: excerptOf(content),
     });
   }

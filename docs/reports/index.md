@@ -7,8 +7,8 @@ sidebar_position: 0
 
 قراءة التقارير واتخاذ القرار.
 
-كل سؤال في هذا القسم عليه علامة المستوى: مبتدئ أو متقدم. استخدمي الأزرار لتصفية الأسئلة.
+اختار صندوق من اللي تحت، وهتفتحلك أسئلته.
 
-<QuestionList section="reports" />
+<SectionBoxes section="reports" />
 
 <Quiz section="reports" />

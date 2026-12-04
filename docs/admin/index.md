@@ -7,8 +7,8 @@ sidebar_position: 0
 
 الموظفين والصلاحيات.
 
-كل سؤال في هذا القسم عليه علامة المستوى: مبتدئ أو متقدم. استخدمي الأزرار لتصفية الأسئلة.
+كل سؤال في هذا القسم عليه علامة المستوى: مبتدئ أو متقدم.
 
-<QuestionList section="admin" />
+<SectionBoxes section="admin" />
 
 <Quiz section="admin" />

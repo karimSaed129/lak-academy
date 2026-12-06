@@ -101,6 +101,13 @@ const SECTION_GROUPS = {
   ],
   system: [
     {
+      key: 'settings',
+      title: 'الإعدادات الأساسية',
+      desc: 'الشعار والاسم والوصف والنشاط والموقع وبيانات التواصل',
+      icon: 'dot',
+      ids: ['705'],
+    },
+    {
       key: 'domain',
       title: 'الدومين',
       desc: 'ربط دومين خاص بمتجرك',

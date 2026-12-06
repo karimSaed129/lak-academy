@@ -2289,3 +2289,9 @@ a.navbar__link[href^='https://store.lak.sa']::after {
     padding: 3px;
   }
 }
+
+/* رابط العلامة في الشريط العلوي: كان الخط يُرسم تحت عنوان الموقع
+   لأن الرابط يرث underline العام؛ نلغيه هنا فقط. */
+.navbar__brand {
+  text-decoration: none;
+}

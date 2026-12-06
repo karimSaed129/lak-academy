@@ -8,7 +8,13 @@ question: "إزاي أظبط تذكيرات السلات المتروكة؟"
 related: ["304"]
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 تذكير السلات المتروكة بيفكّر العميل اللي ضاف منتجات في سلته وماكملش الطلب. إعداداته في «الأدوات التسويقية» ثم «السلات المتروكة»، في تبويب «إعدادات التذكير».
+
+**فيديو الشرح:** جولة سريعة في إعدادات تذكيرات السلات المتروكة، وقنوات الإرسال، والرسالة اللي بتوصل للعميل.
+
+<video className="article-video" controls preload="metadata" playsInline poster={useBaseUrl('/img/lak-abandoned-carts-reminders-video-poster.jpg')} src={useBaseUrl('/video/lak-abandoned-carts-reminders.mp4')} />
 
 1. افتح الأدوات التسويقية ثم السلات المتروكة.
 2. اضغط تبويب «إعدادات التذكير».

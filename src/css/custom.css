@@ -279,6 +279,18 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--lak-surface);
 }
 
+/* فيديو الشرح داخل المقال */
+.markdown video.article-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: var(--lak-radius);
+  border: 1px solid var(--lak-border);
+  box-shadow: var(--lak-shadow-sm);
+  background: #000;
+}
+
 /* ============================================================
    4) الشريط العلوي
    ============================================================ */
@@ -1082,6 +1094,10 @@ main.container > h2:first-of-type {
   }
 
   .markdown img {
+    border-radius: var(--lak-radius-sm);
+  }
+
+  .markdown video.article-video {
     border-radius: var(--lak-radius-sm);
   }
 

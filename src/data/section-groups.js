@@ -48,13 +48,6 @@ const SECTION_GROUPS = {
       icon: 'design',
       ids: ['208'],
     },
-    {
-      key: 'verification',
-      title: 'التوثيق والمدفوعات',
-      desc: 'متطلبات رفع طلب التوثيق وتفعيل المدفوعات',
-      icon: 'card',
-      ids: ['209'],
-    },
   ],
   growth: [
     {
@@ -116,10 +109,10 @@ const SECTION_GROUPS = {
     },
     {
       key: 'payment',
-      title: 'بوابات الدفع',
-      desc: 'تفعيل طرق الدفع في متجرك',
+      title: 'بوابات الدفع والتوثيق',
+      desc: 'تفعيل طرق الدفع ومتطلبات التوثيق',
       icon: 'card',
-      ids: ['703'],
+      ids: ['703', '209'],
     },
     {
       key: 'shipping',

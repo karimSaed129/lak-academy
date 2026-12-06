@@ -136,11 +136,11 @@
   },
   {
     "id": "209",
-    "sectionKey": "store-management",
-    "section": "إدارة المتجر",
+    "sectionKey": "system",
+    "section": "النظام",
     "level": "مبتدئ",
     "question": "متطلبات رفع طلب التوثيق وتفعيل المدفوعات",
-    "path": "/docs/store-management/209",
+    "path": "/docs/system/209",
     "excerpt": "حتى يتمكن العميل من رفع طلب التوثيق، يجب توفر المستندات التالية:"
   },
   {

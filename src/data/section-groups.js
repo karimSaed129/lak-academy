@@ -62,7 +62,7 @@ const SECTION_GROUPS = {
       title: 'السلات المتروكة',
       desc: 'السلات اللي اتسابت وإزاي تستفيد منها',
       icon: 'cart',
-      ids: ['304'],
+      ids: ['304', '305'],
     },
   ],
   finance: [

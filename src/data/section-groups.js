@@ -48,6 +48,13 @@ const SECTION_GROUPS = {
       icon: 'design',
       ids: ['208'],
     },
+    {
+      key: 'verification',
+      title: 'التوثيق والمدفوعات',
+      desc: 'متطلبات رفع طلب التوثيق وتفعيل المدفوعات',
+      icon: 'card',
+      ids: ['209'],
+    },
   ],
   growth: [
     {

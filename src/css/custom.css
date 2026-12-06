@@ -2258,3 +2258,34 @@ a.navbar__link[href^='https://store.lak.sa']::after {
   padding: 0.3rem 0.7rem;
   line-height: 1.6;
 }
+
+/* ============================================================
+   شعار أكاديمية لك (LAK) — العلامة في الشريط العلوي
+   العلامة صورة شفافة داخل بلاطة بيضاء، فتظهر بنفس الشكل
+   في الوضع الفاتح والليلي وعلى الجوال.
+   ============================================================ */
+.navbar__logo {
+  height: 38px;
+  width: 38px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--lak-border);
+  box-sizing: border-box;
+}
+
+.navbar__logo img {
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+@media (max-width: 996px) {
+  .navbar__logo {
+    height: 34px;
+    width: 34px;
+    border-radius: 11px;
+    padding: 3px;
+  }
+}

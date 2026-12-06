@@ -18,9 +18,13 @@ const GITHUB_REPO = process.env.GITHUB_REPO || 'karimSaed129/lak-academy';
 const config = {
   title: 'أكاديمية لك',
   tagline: 'سؤال وجواب لكل تفصيلة في منصة لك',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/favicon.png',
   headTags: [
     {tagName: 'meta', attributes: {name: 'theme-color', content: '#7162f8'}},
+    {
+      tagName: 'link',
+      attributes: {rel: 'apple-touch-icon', sizes: '180x180', href: `${BASE_URL}img/apple-touch-icon.png`},
+    },
   ],
   url: URL_,
   baseUrl: BASE_URL,
@@ -57,10 +61,11 @@ const config = {
     ],
   ],
   themeConfig: {
+    image: 'img/lak-social.png',
     colorMode: { defaultMode: 'light', respectPrefersColorScheme: true },
     navbar: {
       title: 'أكاديمية لك',
-      logo: { alt: 'أكاديمية لك', src: 'img/logo.svg' },
+      logo: { alt: 'أكاديمية لك', src: 'img/lak-mark.png' },
       items: [
         { to: '/docs/home', label: 'الأقسام', position: 'right' },
         { href: 'https://store.lak.sa', label: 'لوحة التحكم', position: 'left' },

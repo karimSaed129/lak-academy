@@ -10,6 +10,14 @@ related: ["206", "704"]
 
 فاتورة الطلب وبوليصة الشحن الاتنين بيتعملوا من صفحة الطلب نفسها، من غير ما تسيب «إدارة المتجر».
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+**فيديو الشرح:** جولة كاملة في صفحة الطلب: طباعة الفاتورة، وبعدين إنشاء بوليصة الشحن من كارت «شحنة لك جستيك» لحد تحميل الملصق.
+
+<video className="article-video" controls preload="metadata" playsInline poster={useBaseUrl('/img/4-lak-order-invoice-shipment-video-poster.jpg')} src={useBaseUrl('/video/2-lak-order-invoice-shipment.mp4')} />
+
+> **ملاحظة:** الفيديو بيبدأ بشحن محفظة طرود وتفعيل شركات الشحن، ودول مشروحين بالتفصيل في [إزاي أظبط الشحن في متجري؟](/docs/system/704). اللي بعدهم هو موضوع المقال ده.
+
 ## الأول: عمود «الإجراءات»
 
 عمود «الإجراءات» هو آخر عمود في جدول الطلبات، ومش بيبان غير لما تسحب الجدول ناحية الشمال.
